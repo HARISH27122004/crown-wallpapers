@@ -1,47 +1,29 @@
 import { useEffect, useRef, useState } from 'react'
-import * as pdfjsLib from 'pdfjs-dist'
-import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
+import { getBrochure } from './brochureCache.js'
 import './PdfViewer.css'
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc
 
 export default function PdfViewer({ title, file, onClose }) {
   const hostRef = useRef(null)
   const [status, setStatus] = useState('loading')
 
-  // Draw every page onto a canvas (no PDF toolbar, so no download/print button)
+  // Show the ready pages now, and add the rest as they finish
   useEffect(() => {
-    let cancelled = false
     const host = hostRef.current
-    host.innerHTML = ''
-    setStatus('loading')
-    const dpr = window.devicePixelRatio || 1
-    const task = pdfjsLib.getDocument(file)
+    const entry = getBrochure(file)
+    let shown = 0
 
-    task.promise
-      .then(async (pdf) => {
-        const width = Math.min(host.clientWidth, 900)
-        for (let n = 1; n <= pdf.numPages; n++) {
-          if (cancelled) return
-          const page = await pdf.getPage(n)
-          const base = page.getViewport({ scale: 1 })
-          const scale = width / base.width
-          const vp = page.getViewport({ scale: scale * dpr })
-          const canvas = document.createElement('canvas')
-          canvas.width = vp.width
-          canvas.height = vp.height
-          canvas.style.width = `${width}px`
-          canvas.style.height = `${vp.height / dpr}px`
-          host.appendChild(canvas)
-          await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise
-        }
-        if (!cancelled) setStatus('ready')
-      })
-      .catch(() => !cancelled && setStatus('error'))
+    const sync = () => {
+      while (shown < entry.canvases.length) host.appendChild(entry.canvases[shown++])
+      if (shown > 0) setStatus('ready')
+      else if (entry.done) setStatus('error')
+      else setStatus('loading')
+    }
 
+    sync()
+    entry.listeners.add(sync)
     return () => {
-      cancelled = true
-      task.destroy()
+      entry.listeners.delete(sync)
+      host.replaceChildren() // pages stay in the cache for the next open
     }
   }, [file])
 
