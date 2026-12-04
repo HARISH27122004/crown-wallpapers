@@ -1,0 +1,104 @@
+
+.footer {
+  background: var(--brown);
+  color: var(--white);
+  padding-top: 3.5rem;
+  border-top: 5px solid var(--gold);
+}
+
+/* Footer Grid */
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+/* Logo - Transparent Background */
+
+.footer-logo {
+  display: block;
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 1rem;
+}
+
+.footer h3 {
+  color: var(--gold-light);
+  font-size: 1.5rem;
+  margin-bottom: .6rem;
+}
+
+.footer-grid a {
+  display: block;
+  text-decoration: none;
+  opacity: .9;
+  padding: .15rem 0;
+  transition: color .3s ease;
+}
+
+.footer-grid a:hover {
+  color: var(--gold-light);
+}
+
+/* Footer Bottom */
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-block: 1.1rem;
+  border-top: 1px solid rgba(232, 199, 102, .3);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .65rem;
+}
+
+.footer-bottom p {
+  color: rgba(255, 255, 255, .65);
+}
+
+/* Circle Designs Credit */
+
+.footer-credit {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .65rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, .65);
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+.footer-credit strong {
+  color: var(--white);
+  font-weight: 700;
+  transition: color .3s ease;
+}
+
+.footer-credit:hover,
+.footer-credit:hover strong {
+  color: #FFB15F;
+}
+
+/* Responsive */
+
+@media (max-width: 760px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: .6rem;
+  }
+}

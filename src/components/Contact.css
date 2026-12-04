@@ -1,0 +1,17 @@
+.contact{background:var(--white);padding:5.5rem 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.contact-name{font-family:var(--serif);font-size:2rem;font-weight:700;color:var(--brown);margin-bottom:.4rem}
+.contact-lead{max-width:44ch;margin-bottom:1.6rem;font-size:1.05rem}
+.contact-actions{display:flex;gap:1rem;flex-wrap:wrap}
+
+.contact-card{list-style:none;display:grid;gap:1.4rem;background:var(--brown);color:var(--white);padding:2.2rem;border-radius:14px;border-top:6px solid var(--gold)}
+.contact-card li{display:grid;grid-template-columns:90px 1fr;gap:.5rem}
+.contact-card b{color:var(--gold-light);font-family:var(--serif);font-size:1.3rem}
+.contact-card a{text-decoration:none;font-weight:500;word-break:break-word}
+.contact-card a:hover{color:var(--gold-light)}
+
+@media (max-width:820px){
+  .contact{padding:4rem 0}
+  .contact-grid{grid-template-columns:1fr}
+  .contact-card li{grid-template-columns:1fr;gap:0}
+}

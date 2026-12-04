@@ -1,0 +1,11 @@
+.brochures{background:var(--paper);padding:5.5rem 0}
+.brochures-intro{max-width:56ch;margin-bottom:2rem;font-size:1.05rem}
+.brochure-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+.brochure{display:flex;flex-direction:column;text-decoration:none;background:var(--white);border:2px solid var(--brown);border-radius:12px;overflow:hidden;transition:border-color .2s}
+.brochure:hover{border-color:var(--gold)}
+.brochure-cover{height:160px;background:var(--brown);display:grid;place-items:center;text-align:center;padding:1rem;border-bottom:5px solid var(--gold)}
+.brochure-cover span{font-family:var(--serif);font-size:1.9rem;color:var(--gold-light);font-weight:600}
+.brochure-body{padding:1.4rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.brochure-body h3{font-size:1.5rem}
+.brochure-dl{margin-top:auto;padding-top:.6rem;font-weight:600;color:var(--brown);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;text-decoration-thickness:2px}
+@media (max-width:900px){.brochure-list{grid-template-columns:1fr}.brochures{padding:4rem 0}}
