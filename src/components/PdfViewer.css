@@ -1,0 +1,9 @@
+.pdf-overlay{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:rgba(43,22,4,.96)}
+.pdf-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 4%;background:var(--brown);border-bottom:3px solid var(--gold)}
+.pdf-bar h3{color:var(--gold-light);font-size:1.6rem}
+.pdf-close{font:500 1rem var(--sans);cursor:pointer;padding:.5rem 1.3rem;border-radius:8px;border:2px solid var(--gold);background:var(--gold);color:var(--brown)}
+.pdf-close:hover{background:var(--gold-light);border-color:var(--gold-light)}
+.pdf-scroll{flex:1;overflow-y:auto;padding:1.5rem 4% 3rem;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pdf-pages{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.pdf-pages canvas{max-width:100%;background:var(--white);box-shadow:0 4px 18px rgba(0,0,0,.4);pointer-events:none}
+.pdf-msg{color:var(--white);text-align:center;padding:2rem 0}
