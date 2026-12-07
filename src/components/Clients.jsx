@@ -2,25 +2,39 @@
 import './Clients.css'
 
 const clients = [
-  'Indian Institute of Information Technology',
-  '#TAG Restaurants',
-  'Perfect Academy',
-  'GRT Jewellery',
-  'Asayaa Green Land',
-  'Rupigaa Travels',
-  'Cathy Events',
-  'Aaruthuran Land Developers',
-  'Shri Sairam Patashala',
-  'AGS Home Interiors',
-  'Attain Design Interiors',
-  'North West Interiors',
-  'Actor ArunKumar',
-  'Jeppiaar University',
+  { name: 'IIITDM', image: '/clients-logo/iiit.png' },
+  // { name: 'TAG Restaurants', image: '/clients-logo/imgs/logo-2.png' },
+  // { name: 'Perfect Academy', image: '/clients-logo/imgs/logo-3.png' },
+  { name: 'GRT Jewellery', image: '/clients-logo/grt.png' },
+  // { name: 'Asayaa Green Land', image: '/clients-logo/imgs/logo-5.png' },
+  // { name: 'Rupigaa Travels', image: '/clients-logo/imgs/logo-6.png' },
+  { name: 'Cathy Events', image: '/clients-logo/cathy-events.webp' },
+  { name: 'Aaruthran Land Developers', image: '/clients-logo/aaruthran-land.jpg' },
+  { name: 'Shri Sairam', image: '/clients-logo/shri-sairam.jpg' },
+  { name: 'AGS Home Interiors', image: '/clients-logo/ags-home.png' },
+  { name: 'Attain Desire Interiors', image: '/clients-logo/attain-desire.jpg' },
+  { name: 'North West Interiors', image: '/clients-logo/northwest-interiors.jpg' },
+  // { name: 'Residential Projects', image: '/clients-logo/imgs/logo-13.png' },
+  { name: 'Jeppiaar University', image: '/clients-logo/jeppiaar-university.png'}
 ]
 
-export default function Clients() {
-  const items = [...clients, ...clients]
+function LogoGroup({ hidden = false }) {
+  return (
+    <div className="clients-logo-group" aria-hidden={hidden}>
+      {clients.map((client) => (
+        <div className="client-logo" key={client.name}>
+          <img
+            src={client.image}
+            alt={hidden ? '' : client.name}
+            loading="lazy"
+          />
+        </div>
+      ))}
+    </div>
+  )
+}
 
+export default function Clients() {
   return (
     <section className="clients" id="clients">
       <div className="container clients-heading">
@@ -34,11 +48,8 @@ export default function Clients() {
 
       <div className="clients-marquee">
         <div className="clients-track">
-          {items.map((name, index) => (
-            <div className="client-item" key={`${name}-${index}`}>
-              {name}
-            </div>
-          ))}
+          <LogoGroup />
+          <LogoGroup hidden />
         </div>
       </div>
     </section>

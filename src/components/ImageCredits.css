@@ -1,0 +1,61 @@
+
+
+.image-credits {
+  min-height: 92vh;
+  box-sizing: border-box;
+  padding: 7rem 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+
+.image-credits-content {
+  max-width: 850px;
+  margin-inline: auto;
+}
+
+.image-credits-label {
+  color: var(--gold);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 1rem;
+}
+
+.image-credits-content h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--brown);
+  line-height: 1.1;
+}
+
+.image-credits-line {
+  width: 75px;
+  height: 3px;
+  background: var(--gold-grad);
+  margin: 1.5rem 0 2rem;
+}
+
+.image-credits-content > p:not(.image-credits-label) {
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.9;
+  margin-bottom: 1.3rem;
+}
+
+.image-credits-content .image-credits-note {
+  color: var(--brown);
+  font-weight: 700;
+}
+
+.image-credits-back {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: var(--brown);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.image-credits-back:hover {
+  color: var(--gold);
+}
