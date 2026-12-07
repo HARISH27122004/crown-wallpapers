@@ -1,7 +1,7 @@
 import './About.css'
 
 const points = [
-  ['20+ years', 'Two decades of fitting wallpapers and furnishings in homes, shops and offices.'],
+  ['30+ years', 'Two decades of fitting wallpapers and furnishings in homes, shops and offices.'],
   ['Made to your size', 'Custom wallpaper printed to your wall, in your colours and design.'],
   ['One team, start to finish', 'Choosing, measuring, supplying and fitting by the same people.'],
 ]
@@ -14,7 +14,7 @@ export default function About() {
           <h2 className="section-title">About Crown Wallpapers</h2>
           <hr className="section-rule" />
           <p>
-            Crown Wallpapers has been crafting wallpapers for beautiful spaces for more than 20 years.
+            Crown Wallpapers has been crafting wallpapers for beautiful spaces for more than 30 years.
             Led by R. Suresh from our showroom in Chromepet, we help families and businesses across Chennai
             dress their walls and windows.
           </p>

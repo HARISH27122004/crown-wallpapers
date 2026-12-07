@@ -8,7 +8,7 @@ const services = [
   ['Wall coverings', '/services/wall-coverings.jpg', 'Textured and fabric-style wall coverings for a richer finish.'],
   ['Window blinds', '/services/blinds.jpg', 'All types of window blinds, made to fit your windows.'],
   ['Carpets', '/services/carpets.jpg', 'Carpets for rooms and offices, fitted neatly.'],
-  ['Custom made carpets & rugs', '/services/custom-rugs.jpg', 'Carpets and rugs made in your size, colour and pattern.'],
+  ['Custom made carpets & rugs', '/services/custom-rugs.png', 'Carpets and rugs made in your size, colour and pattern.'],
 ]
 
 function ServiceCard({ title, image, text }) {

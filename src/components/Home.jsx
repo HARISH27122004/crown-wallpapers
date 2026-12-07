@@ -9,7 +9,7 @@ export default function Home() {
         {/* Hero Content */}
         <div className="home-text">
           <p className="home-years">
-            20+ years of experience
+            30+ years of experience
           </p>
 
           <h1>
