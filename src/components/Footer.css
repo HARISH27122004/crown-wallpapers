@@ -6,16 +6,17 @@
   border-top: 5px solid var(--gold);
 }
 
-/* Footer Grid */
+/* Main Footer Grid */
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 2.5rem;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: 3rem;
   padding-bottom: 2.5rem;
+  align-items: start;
 }
 
-/* Logo - Transparent Background */
+/* Brand */
 
 .footer-logo {
   display: block;
@@ -28,22 +29,109 @@
   margin-bottom: 1rem;
 }
 
-.footer h3 {
-  color: var(--gold-light);
-  font-size: 1.5rem;
-  margin-bottom: .6rem;
+.footer-brand p {
+  color: rgba(255, 255, 255, .75);
+  font-family: var(--sans);
+  font-size: .9rem;
+  line-height: 1.7;
 }
 
-.footer-grid a {
+/* Contact */
+
+.footer h3 {
+  color: var(--gold-light);
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.footer-contact a {
   display: block;
+  color: var(--white);
   text-decoration: none;
   opacity: .9;
-  padding: .15rem 0;
+  padding: .25rem 0;
+  font-family: var(--sans);
+  font-size: .9rem;
   transition: color .3s ease;
 }
 
-.footer-grid a:hover {
+.footer-contact a:hover {
   color: var(--gold-light);
+}
+
+.footer-contact p {
+  color: rgba(255, 255, 255, .7);
+  margin-top: .7rem;
+  font-family: var(--sans);
+  font-size: .85rem;
+}
+
+/* Google Maps */
+
+.footer-map h3 {
+  margin-bottom: 1rem;
+}
+
+.footer-map-frame {
+  width: 100%;
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #eee;
+  border: 1px solid rgba(232, 199, 102, .4);
+}
+
+.footer-map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Open in Maps CTA */
+
+.footer-map-open {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  background: #fff;
+  color: #333;
+  border-radius: 5px;
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: .8rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+  transition: background .3s ease, color .3s ease;
+}
+
+.footer-map-open span {
+  font-size: 1rem;
+}
+
+.footer-map-open:hover {
+  background: var(--gold);
+  color: var(--brown);
+}
+
+.footer-map-directions {
+  display: inline-block;
+  margin-top: .8rem;
+  color: var(--gold-light);
+  font-family: var(--sans);
+  font-size: .8rem;
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+.footer-map-directions:hover {
+  color: var(--white);
 }
 
 /* Footer Bottom */
@@ -62,6 +150,31 @@
 
 .footer-bottom p {
   color: rgba(255, 255, 255, .65);
+}
+
+/* Bottom Links */
+
+.footer-bottom-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Image Credits */
+
+.footer-legal-link {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .65rem;
+  color: rgba(255, 255, 255, .65);
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+.footer-legal-link:hover {
+  color: var(--gold-light);
 }
 
 /* Circle Designs Credit */
@@ -87,55 +200,53 @@
   color: #FFB15F;
 }
 
-/* Responsive */
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .footer-map {
+    grid-column: 1 / -1;
+  }
+
+  .footer-map-frame {
+    height: 260px;
+  }
+}
+
+/* Mobile */
 
 @media (max-width: 760px) {
+  .footer {
+    padding-top: 3rem;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  .footer-map {
+    grid-column: auto;
+  }
+
+  .footer-map-frame {
+    height: 230px;
   }
 
   .footer-bottom {
     flex-direction: column;
     justify-content: center;
     text-align: center;
-    gap: .6rem;
+    gap: .8rem;
   }
-}
 
-
-
-/* Footer Bottom Links */
-
-.footer-bottom-links {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-}
-
-/* Image Credits Link */
-
-.footer-legal-link {
-  display: inline-block;
-  font-family: 'DM Sans', sans-serif;
-  font-size: .65rem;
-  color: rgba(255, 255, 255, .65);
-  text-decoration: none;
-  transition: color .3s ease;
-}
-
-.footer-legal-link:hover {
-  color: var(--gold-light);
-}
-
-/* Mobile */
-
-@media (max-width: 760px) {
   .footer-bottom-links {
     flex-direction: column;
     justify-content: center;
-    gap: .6rem;
+    gap: .7rem;
   }
 }
